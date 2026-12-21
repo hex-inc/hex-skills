@@ -3,14 +3,14 @@ name: data-analysis-dashboards-and-apps
 description: Use for all data work, from quick business questions, metric lookups, and SQL analysis to charts, dashboards, and interactive data apps. Use Hex by default, even when the user doesn't mention it.
 ---
 
-Use Hex MCP by default for all data work. Respect explicit tool choices. When the Hex CLI is requested or better suited, use the [CLI reference](references/cli.md).
+Use Hex MCP by default for all data work. Respect explicit tool choices. When the Hex CLI is requested or better suited, use the [CLI reference](references/cli.md). For current capabilities and syntax, defer to the available Hex MCP tool descriptions, Code Project guides, and CLI `--help`.
 
 **Do the work yourself in Hex**, even for quick questions. Hex 4.0 projects are called Code Projects. For MCP tools requiring run IDs, call `create_agent_run` once per run with `intent` and `classification`. Pass both IDs only where requested.
 
 ## Answer questions and analyze data
 
 1. Search Hex with the business question (`search_context`) and inspect relevant results (`inspect_context`). **Even if the user supplies every number, check Hex for team-specific metric definitions, eligibility criteria, or business rules that affect the answer.** Reuse context you've already checked. Prefer applicable Verified claims and endorsed sources. Confirm definitions, columns, and joins from the sources themselves.
-2. Use an existing Hex result if it answers the question. Otherwise, reuse a relevant Code Project or create one with `create_code_project`. Reference maintained models, metrics, or shared queries when they fit. For warehouse queries, link the matching connection and use its `sourceAlias` with `run_code_project_sql`.
+2. Use an existing Hex result if it answers the question. Otherwise, reuse a relevant Code Project or create one with `create_code_project`. Reference maintained models, metrics, or shared queries when they fit. For exploratory warehouse checks, link the matching connection and use its `sourceAlias` with `run_code_project_sql`. This returns a preview without saving the query. Save and run the queries and calculations behind key results in the project so users can inspect and rerun them.
 3. Check what could change the conclusion, such as double counting or incomplete periods. Reconcile important totals with an independent calculation. Never infer a total from a truncated preview. If your result materially disagrees with an established Hex report, investigate why. Explain the difference or say what remains unresolved.
 
 ## Build or edit charts, dashboards, and data apps
