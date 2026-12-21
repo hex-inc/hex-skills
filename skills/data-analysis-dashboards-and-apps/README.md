@@ -20,7 +20,7 @@ $skill-installer Install https://github.com/hex-inc/hex-skills/tree/main/skills/
 
 ### Claude Code
 
-Run these commands one at a time in Claude Code. Skip the first if you already added the Hex marketplace.
+Run these commands one at a time in Claude Code. If you already added the Hex marketplace, replace the first command with `/plugin marketplace update hex-skills`.
 
 ```text
 /plugin marketplace add hex-inc/hex-skills
