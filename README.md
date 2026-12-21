@@ -23,7 +23,7 @@ CoCo's runtime, so it is installed separately from the skills above. See the
 
 ## Install
 
-For everyday data work, start with [Hex Data Analyst & App Builder](skills/data-analysis-dashboards-and-apps/#install). You can install it from a Codex or Claude Code chat.
+For everyday data work, start with [Hex Data Analyst & App Builder](skills/data-analysis-dashboards-and-apps/#install). Install it from a Codex or Claude Code chat, then [make Hex the default](skills/data-analysis-dashboards-and-apps/#make-hex-the-default) for yourself or your team.
 
 ### Claude Code (plugin marketplace)
 
