@@ -8,6 +8,7 @@ standard.
 
 | Skill | Description |
 |-------|-------------|
+| [data-analysis-dashboards-and-apps](skills/data-analysis-dashboards-and-apps/) | **Hex Data Analyst & App Builder.** Start here for everyday data questions, analysis, dashboards, and interactive apps using your team’s Hex context. |
 | [context-consultant](skills/context-consultant/) | Build and improve the context that makes Hex's AI agents accurate (endorsements, descriptions, workspace context, guides, semantic models), then measure it with a dedicated eval engine — authoring and running eval suites, sourcing cases from real usage, and gating changes in a preview — managed as code and synced to Hex. |
 | [looker-migration](skills/looker-migration/) | Migrate Looker dashboards/Looks into Hex. Translates LookML + Looker's generated SQL, lets Hex's notebook agent build a generative app on gated SQL cells, and verifies with a SQL-fidelity gate (numeric parity vs Looker) + a visual-QA loop. |
 | [tableau-migration](skills/tableau-migration/) | Migrate Tableau dashboards/workbooks into Hex. Parses the `.twb` into a migration brief, lets Hex's notebook agent build a generative app on gated SQL cells, and verifies with a SQL-fidelity gate + a visual-QA loop. |
@@ -22,13 +23,15 @@ CoCo's runtime, so it is installed separately from the skills above. See the
 
 ## Install
 
+For everyday data work, start with [Hex Data Analyst & App Builder](skills/data-analysis-dashboards-and-apps/#install). Install it from a Codex or Claude Code chat, then [make Hex the default](skills/data-analysis-dashboards-and-apps/#make-hex-the-default) for yourself or your team.
+
 ### Claude Code (plugin marketplace)
 
 Install one skill at a time from the shared marketplace:
 
 ```
 /plugin marketplace add hex-inc/hex-skills
-/plugin install context-consultant@hex-skills
+/plugin install data-analysis-dashboards-and-apps@hex-skills
 ```
 
 See each skill's README for usage examples.
@@ -43,10 +46,10 @@ Works with Claude Code, Codex, Cursor, Gemini CLI, and others that support the A
 
 ### OpenAI Codex
 
-Clone the repo; `AGENTS.md` routes Codex to the right skill:
+Ask Codex to install the skill you want. For example, paste this into a chat.
 
-```
-git clone https://github.com/hex-inc/hex-skills
+```text
+$skill-installer Install https://github.com/hex-inc/hex-skills/tree/main/skills/data-analysis-dashboards-and-apps
 ```
 
 ### Manual
