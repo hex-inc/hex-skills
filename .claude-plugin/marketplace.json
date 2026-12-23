@@ -13,7 +13,7 @@
       "name": "data-analysis-dashboards-and-apps",
       "source": "./skills/data-analysis-dashboards-and-apps",
       "description": "Answer business questions, analyze data, and build dashboards and interactive data apps with your team’s Hex context via MCP or CLI.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "context-consultant",
