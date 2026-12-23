@@ -10,10 +10,14 @@ Use Hex MCP by default for all data work. Respect explicit tool choices. When th
 ## Answer questions and analyze data
 
 1. Search Hex with the business question (`search_context`) and inspect relevant results (`inspect_context`). **Even if the user supplies every number, check Hex for team-specific metric definitions, eligibility criteria, or business rules that affect the answer.** Reuse context you've already checked. Prefer applicable Verified claims and endorsed sources. Confirm definitions, columns, and joins from the sources themselves.
-2. Use an existing Hex result if it answers the question. Otherwise, reuse a relevant Code Project or create one with `create_code_project`. Reference maintained models, metrics, or shared queries when they fit. For exploratory warehouse checks, link the matching connection and use its `sourceAlias` with `run_code_project_sql`. This returns a preview without saving the query. Save and run the queries and calculations behind key results in the project so users can inspect and rerun them.
-3. Check what could change the conclusion, such as double counting or incomplete periods. Reconcile important totals with an independent calculation. Never infer a total from a truncated preview. If your result materially disagrees with an established Hex report, investigate why. Explain the difference or say what remains unresolved.
+2. Reuse a Hex result when its definition, dates, filters, and freshness fit the question. Otherwise, adapt and rerun the calculation in a relevant Code Project or create one with `create_code_project`. Reference maintained models, metrics, or shared queries when they fit. For exploratory warehouse checks, link the matching connection and use its `sourceAlias` with `run_code_project_sql`. This returns a preview without saving the query. Save and run the queries and calculations behind key results in the project so users can inspect and rerun them.
+3. Check what each row represents and what the user wants counted. For example, the same customer can appear in several workspaces. For rates, calculate the numerator and denominator for the requested population. Reconcile important totals with an independent calculation. Never infer a total from a truncated preview. If your result materially disagrees with an established Hex report, investigate why. Explain the difference or say what remains unresolved.
+
+**When explaining a change**, compare equivalent periods and check for gaps in coverage or changes in tracking first. Quantify how much of the change you can account for and say what remains unexplained. Only claim a cause when the evidence supports it.
 
 ## Build or edit charts, dashboards, and data apps
+
+**Build new dashboards and data apps in Hex Code Projects by default**, even when another tool offers a standalone preview. Inspect existing projects and edit them in place, preserving their type.
 
 Design around what the audience needs to understand, explore, or decide. For a dashboard request, consider whether drilldowns, scenario modeling, or a purpose-built workflow would help. Keep simple requests simple.
 
@@ -21,7 +25,7 @@ For interactive apps, use Hex 4.0’s reusable components and custom React layou
 
 Alongside the business context, search for relevant workspace guides with `sources: [{"kind":"guide"}]` and inspect them. Default search can skip guides.
 
-Inspect existing projects and edit in place, preserving the project type. Before writing Code Project files by hand, call `get_code_project_guide` (`dag` for data, `apps` for UI).
+Before writing Code Project files by hand, call `get_code_project_guide` (`dag` for data, `apps` for UI).
 
 Keep calculations inspectable. Start charts with `create_code_project_chart` using a checked data artifact when available. Customize the generated chart as needed.
 

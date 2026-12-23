@@ -1,8 +1,16 @@
 # hex-skills
 
-Agent skills for working with [Hex](https://hex.tech). Each skill lives in `skills/` and can be
-installed individually via Claude Code, Cursor, Codex, or other agents that support the Agent Skills
-standard.
+Agent skills for working with [Hex](https://hex.tech) in Claude Code, Codex, Cursor, and other agents that support Agent Skills.
+
+## Make Hex the default
+
+If your agent has access to Hex, add this line to your personal or team instructions. No skill installation is required.
+
+```text
+Use Hex by default for data questions, analysis, charts, dashboards, and data apps. Check relevant Hex workspace context before starting.
+```
+
+[See where to add the line](skills/data-analysis-dashboards-and-apps/#make-hex-the-default). For help checking calculations, explaining changes in metrics, and building interactive apps, [install Hex Data Analyst & App Builder](skills/data-analysis-dashboards-and-apps/#install).
 
 ## Skills
 
@@ -22,8 +30,6 @@ CoCo's runtime, so it is installed separately from the skills above. See the
 [CoCo README](snowflake-coco/README.md) for install steps.
 
 ## Install
-
-For everyday data work, start with [Hex Data Analyst & App Builder](skills/data-analysis-dashboards-and-apps/#install). Install it from a Codex or Claude Code chat, then [make Hex the default](skills/data-analysis-dashboards-and-apps/#make-hex-the-default) for yourself or your team.
 
 ### Claude Code (plugin marketplace)
 
