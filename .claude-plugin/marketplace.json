@@ -10,6 +10,12 @@
   },
   "plugins": [
     {
+      "name": "artifact-migration",
+      "source": "./skills/artifact-migration",
+      "description": "Migrate Claude Artifacts (claude.ai HTML/React pages — dashboards, trackers, calculators, prototypes) into Hex. Unlike the BI migrations the source has no warehouse behind it, so this skill leads with a data-grounding gate that maps every number onto a real warehouse column — mock data never ships — then lets Hex's notebook agent build a generative app on gated SQL cells, verified with a SQL-fidelity gate (including a mock-constant sweep) and a visual-QA loop.",
+      "version": "1.0.0"
+    },
+    {
       "name": "data-analysis-dashboards-and-apps",
       "source": "./skills/data-analysis-dashboards-and-apps",
       "description": "Answer business questions, analyze data, and build dashboards and interactive data apps with your team’s Hex context via MCP or CLI.",
@@ -28,9 +34,33 @@
       "version": "1.0.0"
     },
     {
+      "name": "mode-migration",
+      "source": "./skills/mode-migration",
+      "description": "Migrate Mode (Mode Analytics / ThoughtSpot Mode) reports into Hex: pull the report via the Mode API, translate the Mode-specific layers (Liquid params, definitions, dataset refs, Python/R notebooks) into a migration brief, let Hex's notebook agent build a generative app on gated SQL cells, and verify with a SQL-fidelity gate + a visual-QA loop.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mode-migration-classic",
+      "source": "./skills/mode-migration-classic",
+      "description": "Migrate Mode (Mode Analytics / ThoughtSpot Mode) reports into Hex as a classic app — native cells (SQL, input parameters, EXPLORE/METRIC/pivot charts) in an app layout that analysts can maintain with no code. Same brief and SQL-fidelity gate as mode-migration, plus a cell-spec diff over the exported chart specs; pick this over the generative build for Report Builder reports.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "omni-migration",
+      "source": "./skills/omni-migration",
+      "description": "Migrate Omni Analytics dashboards into Hex as a classic app (native cells in an app layout) or a generative app, chosen per dashboard: compile each tile's semantic query using the Omni model and Omni's own generated SQL, let Hex's notebook agent build on gated SQL cells, and verify with a SQL-fidelity gate (result parity vs Omni), a cell-spec diff (classic), and a visual-QA loop.",
+      "version": "1.0.0"
+    },
+    {
       "name": "tableau-migration",
       "source": "./skills/tableau-migration",
       "description": "Migrate Tableau dashboards/workbooks into Hex: parse the .twb into a migration brief, let Hex's notebook agent build a generative app on gated SQL cells, and verify with a SQL-fidelity gate + a visual-QA loop.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "tableau-migration-classic",
+      "source": "./skills/tableau-migration-classic",
+      "description": "Migrate Tableau dashboards/workbooks into Hex as a classic app — native cells (SQL, input parameters, EXPLORE/METRIC/pivot charts) in an app layout that analysts can maintain with no code. Same brief and SQL-fidelity gate as tableau-migration, plus a cell-spec diff over the exported chart specs; table calcs and ratios of aggregates are pre-computed as SQL columns. Pick this when the team wants a dashboard they can edit; pick tableau-migration when pixel fidelity outranks maintainability.",
       "version": "1.0.0"
     }
   ]
