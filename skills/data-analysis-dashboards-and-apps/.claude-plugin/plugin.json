@@ -1,0 +1,19 @@
+{
+  "name": "data-analysis-dashboards-and-apps",
+  "version": "0.1.1",
+  "description": "Answer business questions, analyze data, and build dashboards and interactive data apps with your team\u2019s Hex context via MCP or CLI.",
+  "author": {
+    "name": "Hex",
+    "url": "https://hex.tech"
+  },
+  "repository": "https://github.com/hex-inc/hex-skills",
+  "license": "MIT",
+  "keywords": [
+    "hex",
+    "data-analysis",
+    "dashboards",
+    "data-apps",
+    "mcp",
+    "cli"
+  ]
+}
